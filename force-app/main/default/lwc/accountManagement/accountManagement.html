@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Account Management">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                type="text"
+                label="Search Account"
+                value={searchKey}
+                onchange={handleSearchChange}>
+            </lightning-input>
+
+            <template if:true={accounts}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_medium">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Industry</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={accounts} for:item="account">
+                            <tr key={account.Id}>
+                                <td>{account.Name}</td>
+                                <td>{account.Industry}</td>
+                                <td>{account.Phone}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
